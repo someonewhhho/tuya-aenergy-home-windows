@@ -26,7 +26,7 @@ Read [installation](docs/INSTALL.md), [architecture](docs/ARCHITECTURE.md), [con
 Example request for your AI:
 > Inspect this repository and AGENTS.md. Install it without controlling physical devices. Identify my Windows network/Bluetooth adapters, ask which equipment I authorize, configure only supported read protocols and show a tested result. Ask privately for credentials, never commit them. Do not change inverter/BMS settings or switch power during testing.
 
-No GitHub publication or prebuilt public binary has been made. This source tree is a preparation candidate; see validation limits before trusting equipment values.
+Source code is published at https://github.com/someonewhhho/tuya-aenergy-home. No prebuilt public binary release has been published. Read the validation limits before trusting equipment values.
 
 ## Provenance and commissioning
 Read [docs/DEVELOPMENT_EVIDENCE.ru.md](docs/DEVELOPMENT_EVIDENCE.ru.md) before claiming a previously tested workflow. RWB1 AES commissioning is separate from Tuya keys: [docs/RWB1_SETUP.ru.md](docs/RWB1_SETUP.ru.md). Historical Docker QR success and newly documented WSL CLI are distinct evidence. Relay DP6 investigation does not mean production support.

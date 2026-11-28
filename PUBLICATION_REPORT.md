@@ -2,7 +2,7 @@
 
 ## Delivered
 
-A separate source-only candidate; no files/settings from the working installation were edited. Source manifest, AI instructions, architecture/install/config/adaptation/discovery/security/validation docs, templates, dependency bootstrap, verifier and privacy scanner. No remote configured, commit or GitHub publication performed.
+A separate source-only candidate; no files/settings from the working installation were edited. Source manifest, AI instructions, architecture/install/config/adaptation/discovery/security/validation docs, templates, dependency bootstrap, verifier and privacy scanner. At initial preparation no remote or publication existed. The owner subsequently authorized publication; see the status below.
 
 
 
@@ -37,4 +37,4 @@ Owner selected MIT; confirm attribution, repository destination and publication 
 
 Free Windows key onboarding added: WSL + upstream QR-login tool, without a paid developer subscription. Documentation/source reviewed; a new account login/key retrieval was not performed. Owner phone authorization remains required.
 
-Publication destination authorized by owner: someonewhhho/tuya-aenergy-home. Display title: Tuya + AEnergy: home. Login and actual remote creation/push remain pending; no publication is claimed by this report.
+Publication destination authorized by owner: someonewhhho/tuya-aenergy-home. Display title: Tuya + AEnergy: home. Published publicly on GitHub on 2026-11-28. A fresh anonymous Git clone was compared against all57 source-manifest files: no missing or extra files, no content differences after newline normalization. Publication used the signed-in GitHub web uploader; no private runtime data or binaries were uploaded.
