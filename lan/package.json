@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@apocaliss92/nodetuya": "0.2.1"
+  }
+}
