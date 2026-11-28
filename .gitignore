@@ -1,0 +1,13 @@
+/data/
+/tmp/
+/packages/
+*.exe
+*.dll
+*.zip
+*.nupkg
+*.log
+*.dat
+*.key
+/lan/node_modules/
+/lan/runtime/
+/test-results/

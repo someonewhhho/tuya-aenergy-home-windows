@@ -1,0 +1,18 @@
+# AI contributor instructions
+Read README, docs/ARCHITECTURE, CONFIGURATION, AI_GUIDE, VALIDATION and SECURITY before changing behavior. This is C#5 compiled by in-box .NET csc, WinForms, not a web frontend. No heavyweight UI libraries or animation timers. Use themed controls, tabular numeric fonts and validate actual UI layout. Generated previews do not prove the live compositor result.
+Never write inverter/BMS parameters, firmware or safety thresholds. RWB1 allowlisted reads and fixed JBD basic read are safety boundaries. Tuya Send switches physical loads: only DemoSocket tests are authorized by this repository. Ask the equipment owner before real control tests. Do not scan public networks or reboot routers/Explorer to test recovery without authorization.
+Do not publish, transmit credentials or copy data/ into commits/releases. Preserve working installs and settings. No automatic legacy AppData migration. Inspect manifests before committing. Never print secrets to tool logs.
+Build ./build.ps1 and run ./scripts/verify.ps1. Document test-data vs real-hardware evidence and untested cases. Test clean startup with integrations disabled. No success claim from process existence alone; verify actual pixels for UI and no-data/stale states. New protocol requires captured sanitized fixtures, unit checks, timeout/cancellation handling and an explicitly configurable endpoint. If unsupported say so; do not rename unknown fields as verified measurements.
+Do not re-enable experimental taskbar embedding: native attachment passed but the real Windows compositor produced an empty surface. Use normal overlay/floating modes.
+Project is licensed under MIT; preserve copyright and license notices. Do not introduce dependencies with incompatible redistribution conditions. Do not choose a different license silently.
+
+## Windows-native discovery; WSL is not required
+Built-in Tuya discovery uses Windows Node.js UDP announcements. Do not install WSL/Linux/Docker to use this discovery flow. Discovery does not yield Local Key; authorized credentials/cloud access remain separate. If an optional third-party tool requires WSL, explain its distinct purpose and obtain the owner's agreement first; do not describe WSL as an application prerequisite.
+
+## Free-first Windows provisioning
+The default key onboarding route is WSL + the QR-login helper documented in [docs/FREE_LOCAL_KEYS_WINDOWS.ru.md](docs/FREE_LOCAL_KEYS_WINDOWS.ru.md). Do not require a paid Tuya IoT subscription or developer project. Prepare the free tool, let the owner confirm login on the phone, import keys privately and verify local read-only access. Continue investigating free authorized alternatives on failure; do not claim guaranteed support. Direct Windows discovery still finds endpoints, not keys. WSL is an onboarding helper environment and need not remain running afterward. Existing developer API access is optional only.
+
+## Provenance and commissioning
+Read [docs/DEVELOPMENT_EVIDENCE.ru.md](docs/DEVELOPMENT_EVIDENCE.ru.md) before claiming a previously tested workflow. RWB1 AES commissioning is separate from Tuya keys: [docs/RWB1_SETUP.ru.md](docs/RWB1_SETUP.ru.md). Historical Docker QR success and newly documented WSL CLI are distinct evidence. Relay DP6 investigation does not mean production support.
+
+For a different inverter/BMS/module, actively investigate model-specific authorized free interfaces, including Wi-Fi/Ethernet, BLE, USB/serial, Modbus and documented APIs. Do not stop at RWB1/JBD or present proposed interfaces as already implemented. Add and test a dedicated adapter where feasible; report concrete blockers and evidence. No firmware, charging/protection or real load changes without separate owner authorization.

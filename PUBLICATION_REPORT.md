@@ -1,0 +1,40 @@
+# Publication preparation report — 2026-11-28
+
+## Delivered
+
+A separate source-only candidate; no files/settings from the working installation were edited. Source manifest, AI instructions, architecture/install/config/adaptation/discovery/security/validation docs, templates, dependency bootstrap, verifier and privacy scanner. No remote configured, commit or GitHub publication performed.
+
+
+
+## Changes vs private implementation
+
+Removed fixed battery address, household bridge default and station URL. Added optional validated hardware.json and reference socket name selector. Disabled equipment integrations/widget/browser by default. Disabled legacy AppData migration/deletion. Removed active widget screenshot diagnostic capture from public source. Defaults are unconfirmed, not claimed as user's specs. Preserved read-only inverter/BMS routes and independent optional integrations. No history recorder or unsupported native taskbar menu shipped. MIT license permits commercial use and sale, with required app and upstream notices retained. Separate public instance namespace allows isolated testing beside an existing private app.
+
+
+
+## Evidence
+
+- Upstream pinned SDK restore + npm ci + compatibility patch succeeded in public working folder AND fresh archive extraction.
+
+- Nine CLI checks passed in BOTH locations: hardware config (including invalid/null), demo/signature, settings layout, refresh state machine, JBD frame parser, autonomy, notification policy, balance, diagnostics.
+
+- Fresh-extraction startup used no local settings and exited0 after15-second UI smoke test. End working set51,916,800bytes (~49.5MiB). This measures one short run only.
+
+- Private app still running/responding afterward; no real load, inverter or battery setting writes were performed during preparation.
+
+- Manifest scanner0 findings; known original username/path/device identifiers absent from source manifest. Original Git had no commits/tracked files; clean public Git has no commits/remotes.
+
+- Generated DLLs/exe/dependencies/test data excluded from source archive and Git status by allowlist+ignore. Archive contains only manifest files.
+
+
+
+## Remaining release gates
+
+This is NOT a complete equipment/security/soak certification. Full real-hardware retest, long-run resource behavior, radio disconnect/IP-change scenarios, fresh second machine, all UI DPI states, and negative response/config fuzzing remain unverified. Exact support depends on protocol; unsupported equipment requires implementation, not automatic AI guarantees. Review contributor attribution and dependency redistribution terms before distribution. The app uses the standard MIT license.
+
+Owner selected MIT; confirm attribution, repository destination and publication separately. No secrets need to be supplied for source publication. Never publish the private project tree or generated data directories.
+
+
+Free Windows key onboarding added: WSL + upstream QR-login tool, without a paid developer subscription. Documentation/source reviewed; a new account login/key retrieval was not performed. Owner phone authorization remains required.
+
+Publication destination authorized by owner: someonewhhho/tuya-aenergy-home. Display title: Tuya + AEnergy: home. Login and actual remote creation/push remain pending; no publication is claimed by this report.
