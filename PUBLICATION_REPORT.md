@@ -37,4 +37,12 @@ Owner selected MIT; confirm attribution, repository destination and publication 
 
 Free Windows key onboarding added: WSL + upstream QR-login tool, without a paid developer subscription. Documentation/source reviewed; a new account login/key retrieval was not performed. Owner phone authorization remains required.
 
-Publication destination authorized by owner: someonewhhho/tuya-aenergy-home. Display title: Tuya + AEnergy: home. Published publicly on GitHub on 2026-11-28. A fresh anonymous Git clone was compared against all57 source-manifest files: no missing or extra files, no content differences after newline normalization. Publication used the signed-in GitHub web uploader; no private runtime data or binaries were uploaded.
+Publication destination authorized by owner: someonewhhho/tuya-aenergy-home. Display title: Tuya + AEnergy: home. Published publicly on GitHub on 2026-11-28. A fresh anonymous Git clone was compared against all57 original source-manifest files: no missing or extra files, no content differences after newline normalization. Publication used the signed-in GitHub web uploader; no private runtime data was uploaded.
+
+## Windows portable release 0.1.0
+
+Prepared on 2026-11-28 at the owner's request. Packaging uses a clean allowlist, not the working installation. Includes Windows x64 EXE, WebView2 SDK DLLs, patched locked nodetuya0.2.1, official Node.js24.22.3 x64 and upstream notices. System .NET Framework4.7.2+ remains required; the optional Solar page uses separately installed Evergreen WebView2 Runtime. No installer or automatic dependency installation is run by the application.
+
+Evidence: nine CLI checks passed in source and clean ZIP extraction; offline extractor synthetic tests passed; 15-second clean UI smoke test exited0 (~50.4MiB end working set, not a long-term benchmark). Actual extracted EXE window inspected through Windows capture after activation, demonstration label visible, no error dialog. Launched with an unrelated working directory. Bundled Node launched the LAN bridge with PATH containing only Windows directories; harmless unknown-action request returned the expected error without scanning or controlling equipment. Extracted file inventory SHA256s matched. ZIP contains no data/, portable.key or test-results. Source manifest privacy scanner:59 files,0 findings.
+
+This release was tested on the development Windows PC, not a fresh second computer. No renewed physical switching, BLE commissioning, fresh account login or long-duration radio/resource test is claimed. The community EXE is unsigned. See docs/PORTABLE.md for end-user setup and limitations.

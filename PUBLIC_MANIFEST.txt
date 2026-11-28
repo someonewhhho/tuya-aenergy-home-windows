@@ -52,6 +52,8 @@ scripts/extract-rwb1-config.mjs
 scripts/privacy_scan.py
 scripts/test-rwb1-extractor.mjs
 scripts/verify.ps1
+scripts/package.ps1
+docs/PORTABLE.md
 third-party/WebView2-LICENSE.txt
 third-party/WebView2-NOTICE.txt
 third-party/nodetuya-LICENSE.txt

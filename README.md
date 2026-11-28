@@ -13,7 +13,13 @@ Portable Windows desktop monitor and controller for selected Tuya LAN/Cloud devi
 
 Если Local Key неизвестен, основной маршрут — **WSL + бесплатный QR-вход через tuya-local-key**, без платной подписки и developer-проекта. [Пошаговая инструкция для пользователя и ИИ](docs/FREE_LOCAL_KEYS_WINDOWS.ru.md). После переноса ключа Tuya Desk работает в Windows без постоянно запущенного WSL.
 
-## Build and first start
+## Download and run (no build required)
+
+Download **Tuya-AEnergy-home-0.1.0-windows-x64-portable.zip** from [Windows releases](https://github.com/someonewhhho/tuya-aenergy-home/releases). Extract the whole folder and start **TuyaDesk.exe**. Node.js and Tuya LAN dependencies are included. No AI, npm, Linux or WSL is needed to launch. Windows 10/11 x64 with .NET Framework 4.7.2+ is required; WebView2 Runtime is needed only for the optional Solar browser. Settings stay in data/ beside the EXE. Read the [portable quick start](docs/PORTABLE.md), then configure your own equipment.
+
+Скачайте **windows-x64-portable.zip**, распакуйте целиком и запустите **TuyaDesk.exe**. Сборка и ИИ для запуска не нужны. Настройки хранятся рядом с программой. WSL относится только к отдельному помощнику получения неизвестного Tuya Local Key.
+
+## Build and first start (developers)
 Windows 10/11 x64, .NET Framework 4.7.2+, Windows BLE stack and metadata, PowerShell, Node >=20 + npm on PATH. WebView2 runtime needed only for Solar; SDK DLLs needed to build/load this version. No Linux/WSL service required.
 1. Put the repository in a user-writable directory, not Program Files.
 2. Run `./scripts/bootstrap.ps1` in PowerShell. It downloads pinned WebView2 SDK from NuGet and installs locked LAN dependencies, then applies the documented compatibility patch.
@@ -26,7 +32,7 @@ Read [installation](docs/INSTALL.md), [architecture](docs/ARCHITECTURE.md), [con
 Example request for your AI:
 > Inspect this repository and AGENTS.md. Install it without controlling physical devices. Identify my Windows network/Bluetooth adapters, ask which equipment I authorize, configure only supported read protocols and show a tested result. Ask privately for credentials, never commit them. Do not change inverter/BMS settings or switch power during testing.
 
-Source code is published at https://github.com/someonewhhho/tuya-aenergy-home. No prebuilt public binary release has been published. Read the validation limits before trusting equipment values.
+Source code and Windows portable downloads: https://github.com/someonewhhho/tuya-aenergy-home. Read the validation limits before trusting equipment values. Maintainers can create a clean allowlisted ZIP with `./scripts/package.ps1` after bootstrap; generated data/ is never packaged.
 
 ## Provenance and commissioning
 Read [docs/DEVELOPMENT_EVIDENCE.ru.md](docs/DEVELOPMENT_EVIDENCE.ru.md) before claiming a previously tested workflow. RWB1 AES commissioning is separate from Tuya keys: [docs/RWB1_SETUP.ru.md](docs/RWB1_SETUP.ru.md). Historical Docker QR success and newly documented WSL CLI are distinct evidence. Relay DP6 investigation does not mean production support.
