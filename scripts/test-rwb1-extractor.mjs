@@ -1,0 +1,8 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync,spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');fs.mkdirSync(path.join(root,'data'),{recursive:true});const folder=fs.mkdtempSync(path.join(root,'data','extractor-test-'));const helper=path.join(root,'scripts','extract-rwb1-config.mjs');
+try{const key=crypto.randomBytes(16),iv=crypto.randomBytes(16);const plain=JSON.stringify({CID:30024,PL:{Req:'484F500D'}});const data=Buffer.from(plain);const padded=Buffer.alloc(Math.ceil(data.length/16)*16);data.copy(padded);const c=crypto.createCipheriv('aes-128-cbc',key,iv);c.setAutoPadding(false);const bytes=Buffer.concat([c.update(padded),c.final()]);
+const log=path.join(folder,'synthetic.log'),out=path.join(folder,'private.json');fs.writeFileSync(log,'I flutter : string aesKey:'+key.toString('hex')+'\nI flutter : send:'+plain+'\nI flutter : data:'+Buffer.from(bytes.toString('base64')).toString('hex'));
+execFileSync(process.execPath,[helper,log,'000000000000',out],{stdio:'pipe'});const got=JSON.parse(fs.readFileSync(out));if(got.Key!==key.toString('hex')||got.IV!==iv.toString('hex'))throw Error('Roundtrip failed');
+const wrong=path.join(folder,'wrong.log');fs.writeFileSync(wrong,'I flutter : no key');if(spawnSync(process.execPath,[helper,wrong,'000000000000',path.join(folder,'missing.json')]).status===0)throw Error('Missing-key input accepted');
+if(spawnSync(process.execPath,[helper,log,'000000000000',out]).status===0)throw Error('Overwrite accepted');console.log('PASS synthetic roundtrip, missing pair and overwrite refusal');
+}finally{fs.rmSync(folder,{recursive:true,force:true});}
