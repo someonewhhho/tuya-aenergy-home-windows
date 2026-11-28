@@ -1,0 +1,12 @@
+{
+  "Inverter": false,
+  "Bms": false,
+  "TuyaPolling": false,
+  "Solar": false,
+  "Widget": false,
+  "Forecast": true,
+  "Balance": true,
+  "Notifications": true,
+  "History": false,
+  "Graphs": false
+}

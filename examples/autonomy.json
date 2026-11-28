@@ -1,0 +1,8 @@
+{
+  "CapacityAh": 100,
+  "NominalVoltage": 51.2,
+  "ReservePct": 20,
+  "EfficiencyPct": 90,
+  "IdleWatts": 30,
+  "Confirmed": false
+}

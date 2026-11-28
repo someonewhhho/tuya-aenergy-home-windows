@@ -1,0 +1,14 @@
+{
+  "Name": "Example socket",
+  "Id": "",
+  "Host": "192.0.2.10",
+  "Key": "",
+  "Version": "3.3",
+  "SwitchDp": 1,
+  "Metering": true,
+  "DeviceType": 0,
+  "TemperatureDp": 1,
+  "HumidityDp": 2,
+  "TemperatureScale": 1,
+  "HumidityScale": 0
+}
