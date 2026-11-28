@@ -1,40 +1,70 @@
 # Tuya + AEnergy: home
 
-Windows desktop app for compatible Tuya devices, inverter and battery monitoring. MIT licensed; adaptable with AI.
+**English** · [Українська](docs/ABOUT.uk.md) · [Русский](docs/ABOUT.ru.md)
 
-[English](docs/ABOUT.en.md) · [Українська](docs/ABOUT.uk.md) · [Русский](docs/ABOUT.ru.md)
+Control compatible Tuya devices and monitor supported inverters and batteries from your Windows PC — without soldering ESP modules or setting up a Linux/Home Assistant server.
 
-Управление совместимыми устройствами Tuya и мониторинг инвертора/аккумулятора из Windows — без пайки ESP и установки Linux/Home Assistant. **WSL для работы и встроенного поиска Tuya не нужен.** [Описание на русском](docs/ABOUT.ru.md).
-Portable Windows desktop monitor and controller for selected Tuya LAN/Cloud devices, a compatible RWB1 inverter bridge and a JBD battery BMS. Russian WinForms UI, tray mode, movable widget, battery estimates, energy balance and configurable notifications.
+A portable desktop app with tray mode, a movable widget and configurable notifications. Enable only the integrations you need. The current application interface is in Russian; the language links above switch the documentation language.
 
-**Open source under the MIT License.** See [LICENSE.md](LICENSE.md). Commercial use, modification, redistribution and sale are permitted with the required copyright and license notices. Hardware support is protocol-specific, not universal.
+## Features
 
-## Бесплатная настройка Tuya на Windows
+- Control supported Tuya sockets, switches and LED strips over LAN or an optional cloud connection.
+- View power, voltage, current and supported temperature/humidity sensor readings.
+- Read compatible RWB1 inverter modules and JBD battery BMS over Bluetooth LE.
+- Estimate battery runtime and time to full charge, and inspect the energy balance.
+- Configure notifications for battery charge, grid voltage, outages and connection changes.
+- Customize widget fields, labels, order, appearance and position.
+- Keep settings beside the EXE for portable use.
 
-Если Local Key неизвестен, основной маршрут — **WSL + бесплатный QR-вход через tuya-local-key**, без платной подписки и developer-проекта. [Пошаговая инструкция для пользователя и ИИ](docs/FREE_LOCAL_KEYS_WINDOWS.ru.md). После переноса ключа Tuya Desk работает в Windows без постоянно запущенного WSL.
+Support depends on the model and protocol. RWB1 and JBD BLE are the implemented inverter/BMS integrations; other modules may require a new adapter. This is not a full Home Assistant replacement and does not collect readings while the PC is off.
 
-## Download and run (no build required)
+## Download and run
 
-Download **Tuya-AEnergy-home-0.1.0-windows-x64-portable.zip** from [Windows releases](https://github.com/someonewhhho/tuya-aenergy-home/releases). Extract the whole folder and start **TuyaDesk.exe**. Node.js and Tuya LAN dependencies are included. No AI, npm, Linux or WSL is needed to launch. Windows 10/11 x64 with .NET Framework 4.7.2+ is required; WebView2 Runtime is needed only for the optional Solar browser. Settings stay in data/ beside the EXE. Read the [portable quick start](docs/PORTABLE.md), then configure your own equipment.
+1. Download **Tuya-AEnergy-home-0.1.0-windows-x64-portable.zip** from [GitHub Releases](https://github.com/someonewhhho/tuya-aenergy-home/releases/latest). The “Source code” archives are for developers.
+2. Extract the entire ZIP into a writable folder and start **TuyaDesk.exe**. Keep the DLLs and the `lan` folder beside it.
+3. Configure your own equipment, then enable the required integrations in Settings → Functions. Connections and the widget are disabled initially; demo readings are explicitly simulated.
 
-Скачайте **windows-x64-portable.zip**, распакуйте целиком и запустите **TuyaDesk.exe**. Сборка и ИИ для запуска не нужны. Настройки хранятся рядом с программой. WSL относится только к отдельному помощнику получения неизвестного Tuya Local Key.
+**No build, AI, Node.js installation or npm is needed to run the release.** Node.js and Tuya LAN dependencies are included. Settings are saved in `data/` beside the EXE. Move the whole folder to transfer the app; preserve your own `data/` when updating.
 
-## Build and first start (developers)
-Windows 10/11 x64, .NET Framework 4.7.2+, Windows BLE stack and metadata, PowerShell, Node >=20 + npm on PATH. WebView2 runtime needed only for Solar; SDK DLLs needed to build/load this version. No Linux/WSL service required.
-1. Put the repository in a user-writable directory, not Program Files.
-2. Run `./scripts/bootstrap.ps1` in PowerShell. It downloads pinned WebView2 SDK from NuGet and installs locked LAN dependencies, then applies the documented compatibility patch.
-3. Run `./build.ps1`, then `./scripts/verify.ps1`.
-4. Start `./TuyaDesk.exe`. Integrations, widget and browser are off by default. Initial demonstration readings are simulated and must not be treated as hardware data.
-5. Use Settings > Functions to enable only your integrations. Configure Tuya via Add, RWB1 via Connections. For JBD copy examples/hardware.json to data/hardware.json, fill your BMS address and/or ReferenceSocketName for the socket widget, restart and enable JBD. Never commit data/.
+**Requirements:** Windows 10/11 x64 with .NET Framework 4.7.2 or later. BLE integrations need a compatible Bluetooth LE adapter. Only the optional embedded Solar page needs a separately installed Microsoft WebView2 Runtime. The community EXE is unsigned.
 
-Read [installation](docs/INSTALL.md), [architecture](docs/ARCHITECTURE.md), [configuration](docs/CONFIGURATION.md), [AI adaptation](docs/AI_GUIDE.md), [discovery](docs/DISCOVERY.md), [validation](docs/VALIDATION.md), [security](docs/SECURITY.md), and [dependencies](THIRD_PARTY.md).
+Read the [portable quick start](docs/PORTABLE.md) and [configuration reference](docs/CONFIGURATION.md). Initial device setup is still required; the archive contains no device keys or account credentials.
 
-Example request for your AI:
-> Inspect this repository and AGENTS.md. Install it without controlling physical devices. Identify my Windows network/Bluetooth adapters, ask which equipment I authorize, configure only supported read protocols and show a tested result. Ask privately for credentials, never commit them. Do not change inverter/BMS settings or switch power during testing.
+## Free Tuya setup on Windows
 
-Source code and Windows portable downloads: https://github.com/someonewhhho/tuya-aenergy-home. Read the validation limits before trusting equipment values. Maintainers can create a clean allowlisted ZIP with `./scripts/package.ps1` after bootstrap; generated data/ is never packaged.
+**WSL is not needed to run the app or discover Tuya devices on your LAN.** Built-in discovery runs on Windows and finds endpoints, not Local Keys.
 
-## Provenance and commissioning
-Read [docs/DEVELOPMENT_EVIDENCE.ru.md](docs/DEVELOPMENT_EVIDENCE.ru.md) before claiming a previously tested workflow. RWB1 AES commissioning is separate from Tuya keys: [docs/RWB1_SETUP.ru.md](docs/RWB1_SETUP.ru.md). Historical Docker QR success and newly documented WSL CLI are distinct evidence. Relay DP6 investigation does not mean production support.
+If your Local Key is unknown, the documented free setup route uses **WSL and the tuya-local-key QR-login helper**, without a paid developer subscription or developer project. Approve login on your phone, then transfer the keys privately. WSL is only the helper's setup environment and need not remain running afterward. Known keys can be entered directly.
 
-Повторная сверка инструкций: [отчёт](docs/INSTRUCTION_AUDIT.ru.md). Offline RWB1 extractor проверяется командой `node scripts/test-rwb1-extractor.mjs` из корня репозитория; секреты нужны только для реальной настройки владельцем.
+See the [Windows Local Key guide (Russian)](docs/FREE_LOCAL_KEYS_WINDOWS.ru.md). Availability depends on the account, device and upstream service. RWB1 uses a separate procedure: [RWB1 setup (Russian)](docs/RWB1_SETUP.ru.md).
+
+## Adapt it to your equipment
+
+AI is optional. For equipment that needs investigation or code changes, give your AI the repository and [AGENTS.md](AGENTS.md):
+
+> Help me set up Tuya + AEnergy: home on Windows for my equipment. Identify the models and investigate free, authorized connection options. Configure supported integrations or implement and test a dedicated adapter where feasible. Verify read-only measurements and connection recovery. Keep credentials private. Do not switch physical loads, change inverter/BMS settings, flash firmware or purchase subscriptions without my approval.
+
+Alternative Wi-Fi/Ethernet, Bluetooth, USB/serial, Modbus or API connections are investigation options, not built-in support claims. See the [AI adaptation guide](docs/AI_GUIDE.md) and [development evidence and limitations (Russian)](docs/DEVELOPMENT_EVIDENCE.ru.md).
+
+## Build from source
+
+Development requires Windows 10/11 x64, .NET Framework 4.7.2+, Windows BLE metadata, PowerShell, and Node.js 20+ with npm on PATH.
+
+1. Place the repository in a writable directory.
+2. Run `./scripts/bootstrap.ps1` to restore the pinned WebView2 SDK and locked LAN dependencies, then apply the documented compatibility patch.
+3. Run `./build.ps1` and `./scripts/verify.ps1`.
+4. Start `./TuyaDesk.exe` and configure your own equipment.
+
+Maintainers can create a clean portable ZIP with `./scripts/package.ps1` after bootstrap. Generated `data/` is excluded from releases and must never be committed.
+
+## Documentation
+
+- [Installation and updates](docs/INSTALL.md) · [Configuration](docs/CONFIGURATION.md) · [Device discovery](docs/DISCOVERY.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Validation](docs/VALIDATION.md) · [Security](docs/SECURITY.md)
+- [Dependencies and notices](THIRD_PARTY.md) · [Instruction audit (Russian)](docs/INSTRUCTION_AUDIT.ru.md)
+
+Battery forecasts are estimates. The first binary release was checked on the development Windows PC; a fresh second computer, long-duration operation and renewed hardware commissioning remain unverified.
+
+## License
+
+[MIT](LICENSE.md). Free to use, modify and redistribute, including commercially, with the required copyright and license notices. Third-party dependencies retain their own terms.
